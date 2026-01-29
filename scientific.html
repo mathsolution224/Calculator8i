@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Scientific Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+      font-family:Arial;
+      background:#121212;
+      transition:0.3s;
+    }
+    .light {
+      background:#f2f2f2;
+    }
+    .calc {
+      width:320px;
+      background:#1f1f1f;
+      padding:15px;
+      border-radius:15px;
+      box-shadow:0 0 15px black;
+      transition:0.3s;
+    }
+    .light .calc {
+      background:white;
+    }
+    input {
+      width:100%;
+      height:55px;
+      font-size:22px;
+      text-align:right;
+      padding:10px;
+      margin-bottom:10px;
+    }
+    button {
+      width:23%;
+      height:50px;
+      margin:1%;
+      font-size:16px;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+    }
+    .num { background:#444; color:white; }
+    .op { background:orange; }
+    .fn { background:#777; }
+    .top { width:48%; background:#009688; color:white; }
+  </style>
+</head>
+
+<body>
+<div class="calc">
+  <input id="res">
+
+  <button class="top" onclick="toggleAngle()">DEG</button>
+  <button class="top" onclick="toggleTheme()">THEME</button>
+
+  <button class="fn" onclick="clr()">C</button>
+  <button class="fn" onclick="del()">DEL</button>
+  <button class="fn" onclick="add('Math.PI')">π</button>
+  <button class="op" onclick="add('/')">÷</button>
+
+  <button class="fn" onclick="func('sin')">sin</button>
+  <button class="fn" onclick="func('cos')">cos</button>
+  <button class="fn" onclick="func('tan')">tan</button>
+  <button class="op" onclick="add('*')">×</button>
+
+  <button class="fn" onclick="add('Math.sqrt(')">√</button>
+  <button class="fn" onclick="add('**')">xʸ</button>
+  <button class="fn" onclick="add('(')">(</button>
+  <button class="op" onclick="add('-')">−</button>
+
+  <button class="num" onclick="add('7')">7</button>
+  <button class="num" onclick="add('8')">8</button>
+  <button class="num" onclick="add('9')">9</button>
+  <button class="op" onclick="add('+')">+</button>
+
+  <button class="num" onclick="add('4')">4</button>
+  <button class="num" onclick="add('5')">5</button>
+  <button class="num" onclick="add('6')">6</button>
+
+  <button class="num" onclick="add('1')">1</button>
+  <button class="num" onclick="add('2')">2</button>
+  <button class="num" onclick="add('3')">3</button>
+  <button class="op" onclick="calc()">=</button>
+
+  <button class="num" onclick="add('0')">0</button>
+  <button class="num" onclick="add('.')">.</button>
+</div>
+
+<script>
+  let res = document.getElementById("res");
+  let isDeg = true;
+
+  function add(v){ res.value += v; }
+  function clr(){ res.value=""; }
+  function del(){ res.value=res.value.slice(0,-1); }
+
+  function calc(){
+    try { res.value = eval(res.value); }
+    catch { alert("Error"); }
+  }
+
+  function func(f){
+    if(isDeg){
+      res.value += `Math.${f}((${Math.PI}/180)*`;
+    } else {
+      res.value += `Math.${f}(`;
+    }
+  }
+
+  function toggleAngle(){
+    isDeg = !isDeg;
+    document.querySelector(".top").innerText = isDeg ? "DEG" : "RAD";
+  }
+
+  function toggleTheme(){
+    document.body.classList.toggle("light");
+  }
+
+  // Keyboard support
+  document.addEventListener("keydown", e=>{
+    if("0123456789+-*/().".includes(e.key)) add(e.key);
+    if(e.key==="Enter") calc();
+    if(e.key==="Backspace") del();
+    if(e.key==="Escape") clr();
+  });
+</script>
+</body>
+</html>
